@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid 栅格布局使用文档</title>
+  <style>
+    /* ========== 文档基础样式 ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: #1a1a2e;
+      background: #f8f9fa;
+      padding: 2rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.4rem; margin: 2rem 0 0.8rem; color: #16213e; border-bottom: 2px solid #0f3460; padding-bottom: 0.3rem; }
+    h3 { font-size: 1.1rem; margin: 1.2rem 0 0.5rem; color: #0f3460; }
+    p { margin-bottom: 0.8rem; }
+    code { background: #e8e8e8; padding: 0.15em 0.4em; border-radius: 3px; font-size: 0.9em; }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    pre .comment { color: #6a9955; }
+    pre .prop { color: #9cdcfe; }
+    pre .val { color: #ce9178; }
+    pre .sel { color: #4ec9b0; }
+
+    .subtitle { color: #555; margin-bottom: 1.5rem; }
+    .note {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 0.6rem 1rem;
+      margin: 1rem 0;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    th, td { border: 1px solid #ddd; padding: 0.5rem 0.8rem; text-align: left; }
+    th { background: #0f3460; color: #fff; }
+    tr:nth-child(even) { background: #f0f0f0; }
+
+    /* ========== 示例展示区域样式 ========== */
+    .demo-box {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1.2rem;
+      margin: 1rem 0;
+    }
+    .demo-box .item {
+      background: #0f3460;
+      color: #fff;
+      padding: 1rem;
+      border-radius: 4px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+    .demo-box .item:nth-child(even) { background: #e94560; }
+
+    /* === 示例1: 固定列 === */
+    .demo-fixed {
+      display: grid;
+      grid-template-columns: 200px 200px 200px;
+      gap: 10px;
+    }
+
+    /* === 示例2: fr 弹性单位 === */
+    .demo-fr {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 12px;
+    }
+
+    /* === 示例3: repeat() === */
+    .demo-repeat {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    /* === 示例4: minmax() + auto-fill === */
+    .demo-autofill {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    /* === 示例5: 混合单位 === */
+    .demo-mixed {
+      display: grid;
+      grid-template-columns: 100px 1fr 2fr;
+      gap: 10px 20px;
+    }
+
+    /* === 示例6: 响应式断点 === */
+    .demo-responsive {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 576px) {
+      .demo-responsive {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+    }
+    @media (min-width: 768px) {
+      .demo-responsive {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+    @media (min-width: 992px) {
+      .demo-responsive {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1>CSS Grid 栅格布局使用文档</h1>
+<p class="subtitle">聚焦 <code>grid-template-columns</code> 与 <code>gap</code> 属性，以及响应式断点实践</p>
+
+<!-- ==================== 第一部分 ==================== -->
+<h2>1. grid-template-columns</h2>
+<p>该属性定义网格容器中列的数量和宽度。需要先在容器上设置 <code>display: grid</code>。</p>
+
+<h3>1.1 固定像素值</h3>
+<pre><span class="sel">.container</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="val">200px 200px 200px</span>;  <span class="comment">/* 3列，每列200px */</span>
+}</pre>
+<div class="demo-box">
+  <div class="demo-fixed">
+    <div class="item">200px</div><div class="item">200px</div><div class="item">200px</div>
+  </div>
+</div>
+
+<h3>1.2 fr 弹性单位</h3>
+<p><code>fr</code>（fraction）按比例分配剩余空间。</p>
+<pre><span class="prop">grid-template-columns</span>: <span class="val">1fr 2fr 1fr</span>;  <span class="comment">/* 中间列是两侧的2倍宽 */</span></pre>
+<div class="demo-box">
+  <div class="demo-fr">
+    <div class="item">1fr</div><div class="item">2fr</div><div class="item">1fr</div>
+  </div>
+</div>
+
+<h3>1.3 repeat() 函数</h3>
+<p>避免重复书写相同的列定义。</p>
+<pre><span class="prop">grid-template-columns</span>: <span class="val">repeat(4, 1fr)</span>;  <span class="comment">/* 等价于 1fr 1fr 1fr 1fr */</span></pre>
+<div class="demo-box">
+  <div class="demo-repeat">
+    <div class="item">1</div><div class="item">2</div><div class="item">3</div><div class="item">4</div>
+  </div>
+</div>
+
+<h3>1.4 auto-fill + minmax() 自适应列数</h3>
+<p>让浏览器自动计算列数，每列最小 180px，最大填满剩余空间。</p>
+<pre><span class="prop">grid-template-columns</span>: <span class="val">repeat(auto-fill, minmax(180px, 1fr))</span>;</pre>
+<div class="demo-box">
+  <div class="demo-autofill">
+    <div class="item">A</div><div class="item">B</div><div class="item">C</div>
+    <div class="item">D</div><div class="item">E</div><div class="item">F</div>
+  </div>
+</div>
+<div class="note">尝试缩放浏览器窗口宽度，观察上面的列数自动变化。</div>
+
+<h3>1.5 混合单位</h3>
+<pre><span class="prop">grid-template-columns</span>: <span class="val">100px 1fr 2fr</span>;  <span class="comment">/* 固定 + 弹性混合 */</span></pre>
+<div class="demo-box">
+  <div class="demo-mixed">
+    <div class="item">100px</div><div class="item">1fr</div><div class="item">2fr</div>
+  </div>
+</div>
+
+<h3>常用写法速查</h3>
+<table>
+  <tr><th>写法</th><th>效果</th></tr>
+  <tr><td><code>200px 200px</code></td><td>2列，各200px</td></tr>
+  <tr><td><code>1fr 1fr 1fr</code></td><td>3等分列</td></tr>
+  <tr><td><code>repeat(3, 1fr)</code></td><td>同上，简写形式</td></tr>
+  <tr><td><code>repeat(auto-fill, minmax(200px, 1fr))</code></td><td>自适应列数，最窄200px</td></tr>
+  <tr><td><code>200px 1fr</code></td><td>左侧固定200px，右侧占满</td></tr>
+  <tr><td><code>minmax(0, 1fr) 300px</code></td><td>左侧弹性，右侧固定300px</td></tr>
+</table>
+
+<!-- ==================== 第二部分 ==================== -->
+<h2>2. gap 属性</h2>
+<p><code>gap</code> 设置网格项之间的间距（不影响容器边缘）。</p>
+
+<pre><span class="comment">/* 行列间距相同 */</span>
+<span class="prop">gap</span>: <span class="val">16px</span>;
+
+<span class="comment">/* 分别设置行间距和列间距 */</span>
+<span class="prop">gap</span>: <span class="val">10px 20px</span>;  <span class="comment">/* 行间距10px，列间距20px */</span>
+
+<span class="comment">/* 也可以拆开写 */</span>
+<span class="prop">row-gap</span>: <span class="val">10px</span>;
+<span class="prop">column-gap</span>: <span class="val">20px</span>;</pre>
+
+<div class="demo-box">
+  <p style="margin-bottom:0.5rem;font-size:0.85rem;color:#666;">下方示例: gap: 10px 20px（行距10px，列距20px）</p>
+  <div class="demo-mixed">
+    <div class="item">A</div><div class="item">B</div><div class="item">C</div>
+    <div class="item">D</div><div class="item">E</div><div class="item">F</div>
+  </div>
+</div>
+
+<div class="note"><code>gap</code> 也支持百分比值（如 <code>gap: 2%</code>），百分比相对于容器尺寸计算。</div>
+
+<!-- ==================== 第三部分 ==================== -->
+<h2>3. 响应式断点变化</h2>
+<p>通过 <code>@media</code> 媒体查询，在不同屏幕宽度下改变列数和间距。</p>
+
+<h3>常用断点</h3>
+<table>
+  <tr><th>断点名称</th><th>最小宽度</th><th>典型设备</th></tr>
+  <tr><td>xs（默认）</td><td>0</td><td>手机竖屏</td></tr>
+  <tr><td>sm</td><td>576px</td><td>手机横屏</td></tr>
+  <tr><td>md</td><td>768px</td><td>平板</td></tr>
+  <tr><td>lg</td><td>992px</td><td>桌面</td></tr>
+  <tr><td>xl</td><td>1200px</td><td>大屏桌面</td></tr>
+</table>
+
+<h3>响应式示例代码</h3>
+<pre><span class="comment">/* 移动端：单列 */</span>
+<span class="sel">.grid</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="val">1fr</span>;
+  <span class="prop">gap</span>: <span class="val">12px</span>;
+}
+
+<span class="comment">/* >= 576px：2列 */</span>
+<span class="sel">@media (min-width: 576px)</span> {
+  <span class="sel">.grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="val">repeat(2, 1fr)</span>;
+    <span class="prop">gap</span>: <span class="val">16px</span>;
+  }
+}
+
+<span class="comment">/* >= 768px：3列 */</span>
+<span class="sel">@media (min-width: 768px)</span> {
+  <span class="sel">.grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="val">repeat(3, 1fr)</span>;
+    <span class="prop">gap</span>: <span class="val">20px</span>;
+  }
+}
+
+<span class="comment">/* >= 992px：4列 */</span>
+<span class="sel">@media (min-width: 992px)</span> {
+  <span class="sel">.grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="val">repeat(4, 1fr)</span>;
+    <span class="prop">gap</span>: <span class="val">24px</span>;
+  }
+}</pre>
+
+<h3>实时演示（缩放窗口查看效果）</h3>
+<div class="demo-box">
+  <div class="demo-responsive">
+    <div class="item">1</div><div class="item">2</div><div class="item">3</div>
+    <div class="item">4</div><div class="item">5</div><div class="item">6</div>
+    <div class="item">7</div><div class="item">8</div>
+  </div>
+</div>
+<div class="note">
+  当前断点行为：<br>
+  &lt; 576px → 1列 · gap 12px<br>
+  &ge; 576px → 2列 · gap 16px<br>
+  &ge; 768px → 3列 · gap 20px<br>
+  &ge; 992px → 4列 · gap 24px
+</div>
+
+<h2>4. 快速上手模板</h2>
+<p>复制以下代码即可获得一个带响应式断点的 Grid 栅格：</p>
+<pre><span class="sel">.grid</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="val">repeat(auto-fill, minmax(250px, 1fr))</span>;
+  <span class="prop">gap</span>: <span class="val">1rem</span>;
+}
+<span class="comment">/* 仅需一行 grid-template-columns 即可实现自适应列数，
+   无需手写 @media 查询。适合卡片列表等场景。 */</span></pre>
+
+</body>
+</html>
