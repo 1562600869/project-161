@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid 栅格布局使用文档</title>
+  <link rel="stylesheet" href="grid-docs.css">
+</head>
+<body>
+  <header class="header">
+    <h1>CSS Grid 栅格布局使用文档</h1>
+    <p class="subtitle">grid-template-columns &amp; gap 属性详解</p>
+  </header>
+
+  <main class="content">
+
+    <!-- Section 1: grid-template-columns -->
+    <section class="section">
+      <h2>一、grid-template-columns 属性</h2>
+      <p>
+        <code>grid-template-columns</code> 用于定义网格容器的列数和每列的宽度。它是 Grid 布局中最核心的属性之一。
+      </p>
+
+      <h3>1.1 基本语法</h3>
+      <pre><code>.container {
+  display: grid;
+  grid-template-columns: &lt;列宽定义&gt;;
+}</code></pre>
+
+      <h3>1.2 常用列宽定义方式</h3>
+
+      <!-- Demo: 固定宽度 -->
+      <div class="demo-block">
+        <h4>固定宽度列</h4>
+        <pre><code>grid-template-columns: 200px 200px 200px;</code></pre>
+        <div class="grid-demo demo-fixed">
+          <div class="item">1</div>
+          <div class="item">2</div>
+          <div class="item">3</div>
+          <div class="item">4</div>
+          <div class="item">5</div>
+          <div class="item">6</div>
+        </div>
+      </div>
+
+      <!-- Demo: 百分比宽度 -->
+      <div class="demo-block">
+        <h4>百分比宽度列</h4>
+        <pre><code>grid-template-columns: 50% 25% 25%;</code></pre>
+        <div class="grid-demo demo-percent">
+          <div class="item">50%</div>
+          <div class="item">25%</div>
+          <div class="item">25%</div>
+          <div class="item">50%</div>
+          <div class="item">25%</div>
+          <div class="item">25%</div>
+        </div>
+      </div>
+
+      <!-- Demo: fr 单位 -->
+      <div class="demo-block">
+        <h4>fr（弹性分数）单位列</h4>
+        <pre><code>grid-template-columns: 1fr 2fr 1fr;</code></pre>
+        <p class="note"><code>fr</code> 是 Grid 布局特有的弹性单位，表示剩余空间的等分比例。上方代码将空间按 1:2:1 分配。</p>
+        <div class="grid-demo demo-fr">
+          <div class="item">1fr</div>
+          <div class="item item-highlight">2fr</div>
+          <div class="item">1fr</div>
+          <div class="item">1fr</div>
+          <div class="item item-highlight">2fr</div>
+          <div class="item">1fr</div>
+        </div>
+      </div>
+
+      <!-- Demo: repeat() -->
+      <div class="demo-block">
+        <h4>repeat() 函数</h4>
+        <pre><code>grid-template-columns: repeat(4, 1fr);</code></pre>
+        <p class="note"><code>repeat(4, 1fr)</code> 等价于 <code>1fr 1fr 1fr 1fr</code>，可大幅简化重复列定义。</p>
+        <div class="grid-demo demo-repeat">
+          <div class="item">1</div>
+          <div class="item">2</div>
+          <div class="item">3</div>
+          <div class="item">4</div>
+          <div class="item">5</div>
+          <div class="item">6</div>
+          <div class="item">7</div>
+          <div class="item">8</div>
+        </div>
+      </div>
+
+      <!-- Demo: minmax() -->
+      <div class="demo-block">
+        <h4>minmax() 函数</h4>
+        <pre><code>grid-template-columns: repeat(3, minmax(150px, 1fr));</code></pre>
+        <p class="note"><code>minmax(150px, 1fr)</code> 表示每列最小宽度 150px，最大按比例平分剩余空间。适合构建弹性栅格。</p>
+        <div class="grid-demo demo-minmax">
+          <div class="item">1</div>
+          <div class="item">2</div>
+          <div class="item">3</div>
+          <div class="item">4</div>
+          <div class="item">5</div>
+          <div class="item">6</div>
+        </div>
+      </div>
+
+      <!-- Demo: auto-fit / auto-fill -->
+      <div class="demo-block">
+        <h4>auto-fit 自适应列数</h4>
+        <pre><code>grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));</code></pre>
+        <p class="note">无需媒体查询即可实现列数自动适应容器宽度，是构建响应式栅格的利器。</p>
+        <div class="grid-demo demo-autofit">
+          <div class="item">1</div>
+          <div class="item">2</div>
+          <div class="item">3</div>
+          <div class="item">4</div>
+          <div class="item">5</div>
+          <div class="item">6</div>
+          <div class="item">7</div>
+          <div class="item">8</div>
+          <div class="item">9</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: gap -->
+    <section class="section">
+      <h2>二、gap 属性</h2>
+      <p>
+        <code>gap</code> 用于设置网格行与列之间的间距，是控制栅格布局疏密程度的关键属性。
+      </p>
+
+      <h3>2.1 基本语法</h3>
+      <pre><code>.container {
+  display: grid;
+  gap: &lt;行间距&gt; &lt;列间距&gt;;    /* 缩写形式 */
+  row-gap: &lt;行间距&gt;;         /* 单独设置行间距 */
+  column-gap: &lt;列间距&gt;;      /* 单独设置列间距 */
+}</code></pre>
+
+      <!-- Demo: 不同 gap 值 -->
+      <div class="demo-block">
+        <h4>gap: 0（无间距）</h4>
+        <pre><code>gap: 0;</code></pre>
+        <div class="grid-demo demo-repeat gap-0">
+          <div class="item">1</div>
+          <div class="item">2</div>
+          <div class="item">3</div>
+          <div class="item">4</div>
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <h4>gap: 10px（统一间距）</h4>
+        <pre><code>gap: 10px;</code></pre>
+        <div class="grid-demo demo-repeat gap-10">
+          <div class="item">1</div>
+          <div class="item">2</div>
+          <div class="item">3</div>
+          <div class="item">4</div>
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <h4>gap: 20px 10px（行列不同间距）</h4>
+        <pre><code>gap: 20px 10px;  /* 行间距 20px，列间距 10px */</code></pre>
+        <div class="grid-demo demo-repeat gap-mixed">
+          <div class="item">1</div>
+          <div class="item">2</div>
+          <div class="item">3</div>
+          <div class="item">4</div>
+          <div class="item">5</div>
+          <div class="item">6</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Responsive Breakpoints -->
+    <section class="section">
+      <h2>三、响应式断点变化</h2>
+      <p>
+        通过媒体查询（<code>@media</code>）配合 <code>grid-template-columns</code> 和 <code>gap</code>，可以实现不同屏幕尺寸下栅格布局的自适应变化。
+      </p>
+
+      <h3>3.1 常用断点定义</h3>
+      <div class="breakpoint-table">
+        <table>
+          <thead>
+            <tr>
+              <th>断点名称</th>
+              <th>屏幕宽度</th>
+              <th>典型设备</th>
+              <th>推荐列数</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>xs</code></td>
+              <td>&lt; 576px</td>
+              <td>手机竖屏</td>
+              <td>1 列</td>
+            </tr>
+            <tr>
+              <td><code>sm</code></td>
+              <td>&ge; 576px</td>
+              <td>手机横屏</td>
+              <td>2 列</td>
+            </tr>
+            <tr>
+              <td><code>md</code></td>
+              <td>&ge; 768px</td>
+              <td>平板</td>
+              <td>3 列</td>
+            </tr>
+            <tr>
+              <td><code>lg</code></td>
+              <td>&ge; 992px</td>
+              <td>笔记本</td>
+              <td>4 列</td>
+            </tr>
+            <tr>
+              <td><code>xl</code></td>
+              <td>&ge; 1200px</td>
+              <td>桌面显示器</td>
+              <td>6 列</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.2 响应式断点代码示例</h3>
+      <pre><code>/* 基础样式：移动端优先，默认 1 列 */
+.grid-responsive {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* sm: >=576px -> 2列 */
+@media (min-width: 576px) {
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+/* md: >=768px -> 3列 */
+@media (min-width: 768px) {
+  .grid-responsive {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+/* lg: >=992px -> 4列 */
+@media (min-width: 992px) {
+  .grid-responsive {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+}
+
+/* xl: >=1200px -> 6列 */
+@media (min-width: 1200px) {
+  .grid-responsive {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+  }
+}</code></pre>
+
+      <h3>3.3 响应式效果演示</h3>
+      <p class="note">缩放浏览器窗口，观察下方栅格在不同宽度下的列数和间距变化：</p>
+      <div class="grid-responsive">
+        <div class="item">Card 1</div>
+        <div class="item">Card 2</div>
+        <div class="item">Card 3</div>
+        <div class="item">Card 4</div>
+        <div class="item">Card 5</div>
+        <div class="item">Card 6</div>
+        <div class="item">Card 7</div>
+        <div class="item">Card 8</div>
+        <div class="item">Card 9</div>
+        <div class="item">Card 10</div>
+        <div class="item">Card 11</div>
+        <div class="item">Card 12</div>
+      </div>
+
+      <h3>3.4 无媒体查询方案：auto-fit</h3>
+      <p>
+        如果不需要精确控制断点处的列数，可以使用 <code>auto-fit</code> + <code>minmax()</code> 实现更灵活的自适应：
+      </p>
+      <pre><code>.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}</code></pre>
+      <div class="grid-auto">
+        <div class="item">Item 1</div>
+        <div class="item">Item 2</div>
+        <div class="item">Item 3</div>
+        <div class="item">Item 4</div>
+        <div class="item">Item 5</div>
+        <div class="item">Item 6</div>
+      </div>
+    </section>
+
+    <!-- Section 4: Summary -->
+    <section class="section">
+      <h2>四、速查表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>属性 / 函数</th>
+            <th>说明</th>
+            <th>示例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>grid-template-columns</code></td>
+            <td>定义列数和各列宽度</td>
+            <td><code>200px 1fr 2fr</code></td>
+          </tr>
+          <tr>
+            <td><code>fr</code></td>
+            <td>弹性分数单位，按比例分配剩余空间</td>
+            <td><code>1fr 2fr 1fr</code></td>
+          </tr>
+          <tr>
+            <td><code>repeat()</code></td>
+            <td>重复列定义</td>
+            <td><code>repeat(4, 1fr)</code></td>
+          </tr>
+          <tr>
+            <td><code>minmax()</code></td>
+            <td>设置列宽的最小值和最大值</td>
+            <td><code>minmax(150px, 1fr)</code></td>
+          </tr>
+          <tr>
+            <td><code>auto-fit</code></td>
+            <td>自动计算可容纳的列数</td>
+            <td><code>repeat(auto-fit, minmax(200px, 1fr))</code></td>
+          </tr>
+          <tr>
+            <td><code>gap</code></td>
+            <td>统一设置行列间距</td>
+            <td><code>gap: 20px</code></td>
+          </tr>
+          <tr>
+            <td><code>row-gap</code></td>
+            <td>单独设置行间距</td>
+            <td><code>row-gap: 16px</code></td>
+          </tr>
+          <tr>
+            <td><code>column-gap</code></td>
+            <td>单独设置列间距</td>
+            <td><code>column-gap: 12px</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>CSS Grid 栅格布局使用文档 &mdash; 2026</p>
+  </footer>
+</body>
+</html>
